@@ -7,9 +7,9 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Method](https://img.shields.io/badge/features-21-596b79)
 
-**MPEF** combines global retrieval, local geometric verification, spatial consistency, and rank agreement to produce interpretable candidate rankings and calibrated match probabilities for visual place recognition (VPR).
+**MPEF** combines global retrieval, local geometric verification, spatial consistency, and rank agreement to produce interpretable candidate rankings and held-out isotonic relevance-probability estimates for visual place recognition (VPR).
 
-The implementation follows a fixed-candidate post-matching pipeline. It learns monotone evidence transformations, combines them through nonnegative logistic fusion, and calibrates the resulting probabilities on geographically disjoint data. Candidate ranking uses the underlying fusion score, while probability assessment uses the independent calibration map.
+The implementation follows a fixed-candidate post-matching pipeline. It learns monotone evidence transformations, combines them through nonnegative logistic fusion, and calibrates the resulting probabilities on geographically disjoint data. Candidate ranking uses the underlying fusion score, while probability assessment uses the independent calibration map. The frozen construction guarantees non-strict coordinatewise monotonicity in the declared evidence directions, with other evidence coordinates fixed. Empirical probability reliability is distinct: candidate-level calibration does not imply selected-candidate calibration or transferable acceptance risk under domain shift. The manuscript and Supplementary Material S1 report these diagnostics separately.
 
 ## Highlights
 
@@ -93,7 +93,7 @@ The verification suite covers feature construction, monotonicity, frozen-paramet
 
 The archived modern-retriever evaluation uses **147 queries**, **16,140 gallery images**, and the specified SUTD relevance/junk handling.
 
-| Retriever | Recall@1 | Recall@5 | Recall@10 | mAP@100 |
+| Retriever | Recall@1 | Recall@5 | Recall@10 | Gallery-normalized AP@100 |
 | :-- | --: | --: | --: | --: |
 | SALAD | 92.52% | 97.96% | 99.32% | 0.73358 |
 | BoQ | 95.24% | 100.00% | 100.00% | 0.80481 |
@@ -123,6 +123,6 @@ The repository provides the MPEF evidence-fusion implementation and archived res
 
 ## Citation and licensing
 
-The archived **v0.1.0** software release has the version-specific DOI **[10.5281/zenodo.23882077](https://doi.org/10.5281/zenodo.23882077)**. Cite the DOI corresponding to the exact release used; any later release has its own archival identifier.
+The archived **v0.1.0** software release has the version-specific DOI **[10.5281/zenodo.23882077](https://doi.org/10.5281/zenodo.23882077)**. The default branch currently declares package version 0.1.1; the DOI above identifies the archived v0.1.0 release, not the mutable default branch. Cite the exact version or commit used; a later archived release requires its own version-specific DOI.
 
 Reuse permissions for the source and fitted artifacts are governed by the repository [LICENSE](LICENSE); upstream datasets and neural-network checkpoints retain their own terms.
