@@ -10,6 +10,7 @@
 python -m pip install -e ".[test]"
 python -m pytest -q tests
 python scripts/quickstart.py --backend disk
+python scripts/quickstart.py --backend aliked
 python scripts/verify_release.py
 ```
 
@@ -47,6 +48,10 @@ Original six-dataset image-to-match evaluation also requires the benchmark image
 
 GSV-Cities fit, validation, and calibration cities are disjoint. Final selection and held-out calibration are frozen prior to protected-set scoring. Ranking uses raw fusion scores; probability metrics use calibration. Results for the two local backends and the various global retrieval configurations retain their documented experimental identities.
 
+## Release scope
+
+The archived v0.1.0 DOI (10.5281/zenodo.23882077) identifies that version, not the evolving main branch. The current package declares v0.1.1. The DISK and ALIKED model files and both independent calibration files are unchanged relative to the v0.1.0 Git tag. Archive verification and release-specific citations must be distinguished from GitHub commit verification.
+
 ## Integrity
 
-The source/model/calibration chain is identified by file hashes, explicit feature ordering, typed inputs and deterministic ranking. The test suite checks monotone orientations and the agreement between model objects and saved calibration maps.
+The source/model/calibration chain is identified by file hashes, explicit feature ordering, typed inputs and deterministic ranking. The test suite checks monotone orientations and the agreement between model objects and saved calibration maps. Non-strict coordinatewise monotonicity is a structural guarantee on the declared evidence coordinates with other coordinates fixed. The held-out calibration fit does not guarantee empirical reliability after selection or domain shift; the selected-decision and acceptance diagnostics are reported separately in Supplementary Tables S8 and S16–S19.
