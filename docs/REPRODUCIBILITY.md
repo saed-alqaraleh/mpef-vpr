@@ -50,7 +50,7 @@ GSV-Cities fit, validation, and calibration cities are disjoint. Final selection
 
 ## Release scope
 
-The archived v0.1.0 DOI (10.5281/zenodo.23882077) identifies that version, not the evolving main branch. The current package declares v0.1.1. The DISK and ALIKED model files and both independent calibration files are unchanged relative to the v0.1.0 Git tag. Archive verification and release-specific citations must be distinguished from GitHub commit verification.
+The publication-associated v0.1.1 GitHub release is archived at https://doi.org/10.5281/zenodo.24864253 (release commit `5e7fc3e31fa1226e1272c69a0eeac19f318d822d`). The previous v0.1.0 DOI (10.5281/zenodo.23882077) identifies that earlier version. Neither DOI identifies the evolving main branch. The DISK and ALIKED model files and both independent calibration files are unchanged relative to the v0.1.0 Git tag. Archive verification and release-specific citations must be distinguished from GitHub commit verification.
 
 ## Integrity
 
