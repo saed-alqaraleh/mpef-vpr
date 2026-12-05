@@ -33,6 +33,25 @@ def verify():
             if abs(mean-float(record[metric]))>1e-10:raise AssertionError(f'Tokyo {backend} {metric}: {mean} differs')
         assert all(r['dataset']=='tokyo24/7' and r['model']==backend for r in rows)
         print('PASS Tokyo retrieval-only numerical replay:',backend,'147 queries; R@1=',f'{100*record["recall_at_1"]:.2f}%')
+    # Published table snapshot, rounded at the manuscript's precision.
+    with (ROOT/'results/reported_supplement/S22_modern_retrieval.csv').open(newline='') as handle:
+        summary=list(csv.DictReader(handle))
+    expected_counts={'17P':406,'AmsterTime':1231,'Gardens':200,'MSLS':740,'SPEDTest':607,'Tokyo 24/7':147}
+    expected_keys={(d,m,g,k) for d in expected_counts for m in ('salad','boq')
+                   for g in (('N','S') if d=='17P' else ('N',)) for k in (50,100)}
+    keys={(r['dataset'],r['model'],r['gt'],int(r['k'])) for r in summary}
+    assert len(summary)==len(keys)==28 and keys==expected_keys
+    assert sum(expected_counts.values())==3331
+    for row in summary:
+        assert int(row['queries'])==expected_counts[row['dataset']]
+        r1,r5,r10,ap=(float(row[c]) for c in ('recall_at_1','recall_at_5','recall_at_10','map_all_positives_at_k'))
+        assert 0<=r1<=r5<=r10<=1 and 0<=ap<=1
+    for record in final['results']:
+        row=next(r for r in summary if r['dataset']=='Tokyo 24/7' and r['model']==record['model'] and r['k']=='100')
+        for c in ('recall_at_1','recall_at_5','recall_at_10','map_all_positives_at_k'):
+            source=c if c!='map_all_positives_at_k' else 'map_all_positives_at_100'
+            assert abs(float(row[c])-float(record[source]))<=5.000001e-6
+    print('PASS S22 reported-summary completeness and Tokyo agreement at printed precision (28 rows)')
     print('PASS: scoped evidence audit. No six-benchmark end-to-end replay was attempted.')
 if __name__=='__main__':
     try: verify()
