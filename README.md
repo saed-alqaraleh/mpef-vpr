@@ -2,7 +2,7 @@
 
 ### Matching-Aware Visual Place Recognition
 
-[![DOI: v0.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.23882077.svg)](https://doi.org/10.5281/zenodo.23882077)
+[![DOI: v0.1.1](https://zenodo.org/badge/DOI/10.5281/zenodo.24864253.svg)](https://doi.org/10.5281/zenodo.24864253)
 [![Continuous integration](https://github.com/saed-alqaraleh/mpef-vpr/actions/workflows/tests.yml/badge.svg)](https://github.com/saed-alqaraleh/mpef-vpr/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Method](https://img.shields.io/badge/features-21-596b79)
@@ -123,6 +123,6 @@ The repository provides the MPEF evidence-fusion implementation and archived res
 
 ## Citation and licensing
 
-The archived **v0.1.0** software release has the version-specific DOI **[10.5281/zenodo.23882077](https://doi.org/10.5281/zenodo.23882077)**. The default branch currently declares package version 0.1.1; the DOI above identifies the archived v0.1.0 release, not the mutable default branch. Cite the exact version or commit used; a later archived release requires its own version-specific DOI.
+The publication-associated [v0.1.1 release](https://github.com/saed-alqaraleh/mpef-vpr/releases/tag/v0.1.1) is archived under the version-specific DOI **[10.5281/zenodo.24864253](https://doi.org/10.5281/zenodo.24864253)** (release commit `5e7fc3e31fa1226e1272c69a0eeac19f318d822d`). The earlier v0.1.0 archive retains DOI [10.5281/zenodo.23882077](https://doi.org/10.5281/zenodo.23882077). Cite the exact archived release used rather than the mutable default branch.
 
 Reuse permissions for the source and fitted artifacts are governed by the repository [LICENSE](LICENSE); upstream datasets and neural-network checkpoints retain their own terms.
