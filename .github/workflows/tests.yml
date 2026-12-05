@@ -16,5 +16,7 @@ jobs:
         run: python -m pytest -q tests
       - name: Verify archived result audit
         run: python scripts/verify_release.py
-      - name: Quick start smoke test
+      - name: DISK quick start smoke test
         run: python scripts/quickstart.py --backend disk
+      - name: ALIKED quick start smoke test
+        run: python scripts/quickstart.py --backend aliked
